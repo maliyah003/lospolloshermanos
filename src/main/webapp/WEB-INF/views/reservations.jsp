@@ -24,7 +24,7 @@
             flex-direction: column;
         }
         .header-bar {
-            background: #003087;
+            background: #2979d8;
             padding: 1rem 0;
         }
         .zigzag {
@@ -53,7 +53,7 @@
             transition: all 0.3s ease;
         }
         .edit-btn {
-            background: #003087;
+            background: #2979d8;
             color: white;
         }
         .edit-btn:hover {
@@ -64,7 +64,7 @@
             color: white;
         }
         .delete-btn:hover {
-            background: #003087;
+            background: #2979d8;
         }
         .fade-in {
             animation: fadeIn 1s ease-in forwards;
@@ -74,7 +74,7 @@
 </head>
 <body class="text-black">
 <jsp:include page="header.jsp"/>
-
+<div class="my-10"></div>
 <div class="container mx-auto p-8 flex-grow">
     <div class="text-center mb-12 fade-in">
         <div class="zigzag mb-6"></div>
@@ -113,7 +113,7 @@
 <jsp:include page="footer.jsp"/>
 
 <script>
-    tailwind.config = { theme: { extend: { colors: { 'yellow': '#FFC107', 'blue': '#003087', 'maroon': '#8B0000' } } } }
+    tailwind.config = { theme: { extend: { colors: { 'yellow': '#FFC107', 'blue': '#2979d8', 'maroon': '#8B0000' } } } }
 
     document.addEventListener('DOMContentLoaded', () => {
         const searchInput = document.getElementById('searchInput');
@@ -207,7 +207,7 @@
                     icon: 'warning',
                     showCancelButton: true,
                     confirmButtonColor: '#8B0000',
-                    cancelButtonColor: '#003087',
+                    cancelButtonColor: '#2979d8',
                     confirmButtonText: 'Yes, delete it!'
                 }).then((result) => {
                     if (result.isConfirmed) {

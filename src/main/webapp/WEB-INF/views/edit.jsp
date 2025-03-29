@@ -19,7 +19,7 @@
       flex-direction: column;
     }
     .header-bar {
-      background: #003087;
+      background: #2979d8;
       padding: 1rem 0;
     }
     .zigzag {
@@ -41,7 +41,7 @@
     }
     #submitBtn {
       background: linear-gradient(45deg, #8B0000, #A52A2A);
-      border: 2px solid #003087;
+      border: 2px solid #2979d8;
       padding: 14px 28px;
       font-size: 1.6rem;
       color: #FFC107;
@@ -51,7 +51,7 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     }
     #submitBtn:hover {
-      background: linear-gradient(45deg, #003087, #0047AB);
+      background: linear-gradient(45deg, #2979d8, #0047AB);
       color: #FFFFFF;
       transform: scale(1.1);
       box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
@@ -151,7 +151,7 @@
 <jsp:include page="footer.jsp"/>
 
 <script>
-  tailwind.config = { theme: { extend: { colors: { 'yellow': '#FFC107', 'blue': '#003087', 'maroon': '#8B0000' } } } }
+  tailwind.config = { theme: { extend: { colors: { 'yellow': '#FFC107', 'blue': '#2979d8', 'maroon': '#8B0000' } } } }
 
   document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('editForm');
