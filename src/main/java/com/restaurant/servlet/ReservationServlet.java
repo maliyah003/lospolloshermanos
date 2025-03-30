@@ -9,7 +9,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
-import java.util.List;
 
 @WebServlet("/reservations/*")
 public class ReservationServlet extends HttpServlet {
@@ -21,7 +20,7 @@ public class ReservationServlet extends HttpServlet {
 
         if (pathInfo == null || pathInfo.equals("/")) {
             // Display all reservations
-            List<Reservation> reservations = reservationService.getAllReservations();
+            Reservation[] reservations = reservationService.getAllReservations();
             request.setAttribute("reservations", reservations);
             request.getRequestDispatcher("/WEB-INF/views/reservations.jsp").forward(request, response);
         } else if (pathInfo.startsWith("/edit")) {
@@ -29,9 +28,9 @@ public class ReservationServlet extends HttpServlet {
             String indexStr = request.getParameter("index");
             try {
                 int index = Integer.parseInt(indexStr);
-                List<Reservation> reservations = reservationService.getAllReservations();
-                if (index >= 0 && index < reservations.size()) {
-                    Reservation reservation = reservations.get(index);
+                Reservation[] reservations = reservationService.getAllReservations();
+                if (index >= 0 && index < reservations.length) {
+                    Reservation reservation = reservations[index];
                     request.setAttribute("reservation", reservation);
                     request.setAttribute("index", index);
                     request.getRequestDispatcher("/WEB-INF/views/edit.jsp").forward(request, response);
@@ -67,7 +66,7 @@ public class ReservationServlet extends HttpServlet {
 
             Reservation reservation = new Reservation(name, date, time, partySize);
             reservationService.addReservation(reservation);
-            response.sendRedirect(request.getContextPath() + "/reservations");
+            response.sendRedirect(request.getContextPath() + "/reservations?success=true");
         } else if (pathInfo.startsWith("/edit")) {
             // Handle edit submission
             String indexStr = request.getParameter("index");

@@ -170,7 +170,7 @@
       .about-image {
         top: -10%;
         left: 50%;
-        transform: translateX(-50%) rotate(15deg);
+        transform: translateX(-50%) rotate(0deg);
         width: 100px;
       }
     }
