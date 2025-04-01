@@ -2,6 +2,7 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
 <head>
+  <link rel="icon" type="image/png" href="images/Favicon.png">
   <title>Los Pollos Hermanos - Edit Reservation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -60,17 +61,6 @@
       background: #666;
       cursor: not-allowed;
     }
-    .spinner {
-      display: none;
-      border: 5px solid #f3f3f3;
-      border-top: 5px solid #8B0000;
-      border-radius: 50%;
-      width: 30px;
-      height: 30px;
-      animation: spin 1s linear infinite;
-      margin: 10px auto;
-    }
-    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     .fade-in {
       animation: fadeIn 1s ease-in forwards;
     }
@@ -82,6 +72,7 @@
 
 <div class="container mx-auto p-8 flex-grow">
   <div class="text-center mb-12 fade-in">
+    <div class="my-20"></div>
     <div class="zigzag mb-6"></div>
     <h1 class="text-5xl font-bold text-maroon drop-shadow-lg">Edit Reservation</h1>
     <div class="zigzag mt-6"></div>
@@ -103,32 +94,31 @@
         <label for="time" class="block text-lg font-medium text-maroon">Time</label>
         <select id="time" name="time" class="mt-2 p-3 w-full border border-maroon rounded-lg focus:ring-2 focus:ring-blue focus:border-blue" required>
           <option value="" disabled>Select a time</option>
-          <option value="09:30" ${reservation.time == '09:30' ? 'selected' : ''}>9:30 AM</option>
-          <option value="10:00" ${reservation.time == '10:00' ? 'selected' : ''}>10:00 AM</option>
-          <option value="10:30" ${reservation.time == '10:30' ? 'selected' : ''}>10:30 AM</option>
-          <option value="11:00" ${reservation.time == '11:00' ? 'selected' : ''}>11:00 AM</option>
-          <option value="11:30" ${reservation.time == '11:30' ? 'selected' : ''}>11:30 AM</option>
-          <option value="12:00" ${reservation.time == '12:00' ? 'selected' : ''}>12:00 PM</option>
-          <option value="12:30" ${reservation.time == '12:30' ? 'selected' : ''}>12:30 PM</option>
-          <option value="13:00" ${reservation.time == '13:00' ? 'selected' : ''}>1:00 PM</option>
-          <option value="13:30" ${reservation.time == '13:30' ? 'selected' : ''}>1:30 PM</option>
-          <option value="14:00" ${reservation.time == '14:00' ? 'selected' : ''}>2:00 PM</option>
-          <option value="14:30" ${reservation.time == '14:30' ? 'selected' : ''}>2:30 PM</option>
-          <option value="15:00" ${reservation.time == '15:00' ? 'selected' : ''}>3:00 PM</option>
-          <option value="15:30" ${reservation.time == '15:30' ? 'selected' : ''}>3:30 PM</option>
-          <option value="16:00" ${reservation.time == '16:00' ? 'selected' : ''}>4:00 PM</option>
-          <option value="16:30" ${reservation.time == '16:30' ? 'selected' : ''}>4:30 PM</option>
-          <option value="17:00" ${reservation.time == '17:00' ? 'selected' : ''}>5:00 PM</option>
-          <option value="17:30" ${reservation.time == '17:30' ? 'selected' : ''}>5:30 PM</option>
-          <option value="18:00" ${reservation.time == '18:00' ? 'selected' : ''}>6:00 PM</option>
-          <option value="18:30" ${reservation.time == '18:30' ? 'selected' : ''}>6:30 PM</option>
-          <option value="19:00" ${reservation.time == '19:00' ? 'selected' : ''}>7:00 PM</option>
-          <option value="19:30" ${reservation.time == '19:30' ? 'selected' : ''}>7:30 PM</option>
-          <option value="20:00" ${reservation.time == '20:00' ? 'selected' : ''}>8:00 PM</option>
-          <option value="20:30" ${reservation.time == '20:30' ? 'selected' : ''}>8:30 PM</option>
-          <option value="21:00" ${reservation.time == '21:00' ? 'selected' : ''}>9:00 PM</option>
-          <option value="21:30" ${reservation.time == '21:30' ? 'selected' : ''}>9:30 PM</option>
-          <option value="22:00" ${reservation.time == '22:00' ? 'selected' : ''}>10:00 PM</option>
+          <option value="09:30 AM" ${reservation.time == '09:30' ? 'selected' : ''}>9:30 AM</option>
+          <option value="10:00 AM" ${reservation.time == '10:00' ? 'selected' : ''}>10:00 AM</option>
+          <option value="10:30 AM" ${reservation.time == '10:30' ? 'selected' : ''}>10:30 AM</option>
+          <option value="11:00 AM" ${reservation.time == '11:00' ? 'selected' : ''}>11:00 AM</option>
+          <option value="11:30 AM" ${reservation.time == '11:30' ? 'selected' : ''}>11:30 AM</option>
+          <option value="12:00 PM" ${reservation.time == '12:00' ? 'selected' : ''}>12:00 PM</option>
+          <option value="12:30 PM" ${reservation.time == '12:30' ? 'selected' : ''}>12:30 PM</option>
+          <option value="13:00 PM" ${reservation.time == '13:00' ? 'selected' : ''}>1:00 PM</option>
+          <option value="13:30 PM" ${reservation.time == '13:30' ? 'selected' : ''}>1:30 PM</option>
+          <option value="14:00 PM" ${reservation.time == '14:00' ? 'selected' : ''}>2:00 PM</option>
+          <option value="14:30 PM" ${reservation.time == '14:30' ? 'selected' : ''}>2:30 PM</option>
+          <option value="15:00 PM" ${reservation.time == '15:00' ? 'selected' : ''}>3:00 PM</option>
+          <option value="15:30 PM" ${reservation.time == '15:30' ? 'selected' : ''}>3:30 PM</option>
+          <option value="16:00 PM" ${reservation.time == '16:00' ? 'selected' : ''}>4:00 PM</option>
+          <option value="16:30 PM" ${reservation.time == '16:30' ? 'selected' : ''}>4:30 PM</option>
+          <option value="17:00 PM" ${reservation.time == '17:00' ? 'selected' : ''}>5:00 PM</option>
+          <option value="17:30 PM" ${reservation.time == '17:30' ? 'selected' : ''}>5:30 PM</option>
+          <option value="18:00 PM" ${reservation.time == '18:00' ? 'selected' : ''}>6:00 PM</option>
+          <option value="18:30 PM" ${reservation.time == '18:30' ? 'selected' : ''}>6:30 PM</option>
+          <option value="19:00 PM" ${reservation.time == '19:00' ? 'selected' : ''}>7:00 PM</option>
+          <option value="19:30 PM" ${reservation.time == '19:30' ? 'selected' : ''}>7:30 PM</option>
+          <option value="20:00 PM" ${reservation.time == '20:00' ? 'selected' : ''}>8:00 PM</option>
+          <option value="20:30 PM" ${reservation.time == '20:30' ? 'selected' : ''}>8:30 PM</option>
+          <option value="21:00 PM" ${reservation.time == '21:00' ? 'selected' : ''}>9:00 PM</option>
+          <option value="21:30 PM" ${reservation.time == '21:30' ? 'selected' : ''}>9:30 PM</option>
         </select>
         <p id="timeError" class="text-red-600 text-sm mt-1 hidden">Please select a valid time.</p>
       </div>
@@ -139,12 +129,11 @@
       </div>
       <div class="text-center">
         <button type="submit" id="submitBtn">Update Reservation</button>
-        <div id="spinner" class="spinner"></div>
       </div>
     </form>
   </div>
   <div class="text-center mt-8">
-    <a href="${pageContext.request.contextPath}/reservations" class="text-maroon hover:text-blue transition duration-300 text-lg font-semibold">Back to Reservations</a>
+    <a href="${pageContext.request.contextPath}/admin" class="text-maroon hover:text-blue transition duration-300 text-lg font-semibold">Back to Reservations</a>
   </div>
 </div>
 
@@ -164,7 +153,6 @@
     const timeError = document.getElementById('timeError');
     const partySizeError = document.getElementById('partySizeError');
     const submitBtn = document.getElementById('submitBtn');
-    const spinner = document.getElementById('spinner');
 
     nameInput.addEventListener('input', () => {
       if (nameInput.value.length < 2) {
@@ -210,8 +198,6 @@
     });
 
     form.addEventListener('submit', (e) => {
-      e.preventDefault(); // Prevent default form submission initially
-
       let hasError = false;
       if (nameInput.value.length < 2) {
         nameError.classList.remove('hidden');
@@ -238,6 +224,7 @@
       }
 
       if (hasError) {
+        e.preventDefault();
         Swal.fire({
           icon: 'error',
           title: 'Oops...',
@@ -245,19 +232,20 @@
           confirmButtonColor: '#8B0000'
         });
       } else {
-        submitBtn.disabled = true;
-        spinner.style.display = 'block';
-        // Simulate form submission success (in real app, this would be handled by server)
-        setTimeout(() => { // Simulate server delay
-          Swal.fire({
-            icon: 'success',
-            title: 'Successfully Updated',
-            text: 'Your reservation has been updated!',
-            confirmButtonColor: '#8B0000'
-          }).then(() => {
-            form.submit(); // Submit the form after popup
-          });
-        }, 1000); // 1-second delay for demo purposes
+        e.preventDefault();
+        Swal.fire({
+          title: 'Confirm Update',
+          icon: 'question',
+          showCancelButton: true,
+          confirmButtonColor: '#8B0000',
+          cancelButtonColor: '#666',
+          confirmButtonText: 'Confirm',
+          cancelButtonText: 'Cancel'
+        }).then((result) => {
+          if (result.isConfirmed) {
+            form.submit(); // Submit the form
+          }
+        });
       }
     });
   });

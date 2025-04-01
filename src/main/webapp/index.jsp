@@ -2,6 +2,7 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
 <head>
+    <link rel="icon" type="image/png" href="images/Favicon.png">
     <title>Los Pollos Hermanos - Table Reservation</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -35,7 +36,7 @@
             margin: 0 auto;
         }
         .hero-section {
-            background: url('${pageContext.request.contextPath}/images/indexback.png') no-repeat center center/cover;
+            background: url('${pageContext.request.contextPath}/images/indexback2.png') no-repeat center center/cover;
             height: 100vh;
             width: 100vw;
             position: relative;
@@ -78,7 +79,7 @@
             font-family: 'Shannon Extra Bold Regular', sans-serif !important;
             position: relative;
             z-index: 4;
-            color: #000000 !important;
+            color: #8B0000 !important;
             background-color: #FFFFFF !important;
             appearance: auto;
             padding: 0.75rem;
@@ -112,18 +113,6 @@
             background: #666;
             cursor: not-allowed;
         }
-        .spinner {
-            display: none;
-            border: 5px solid #f3f3f3;
-            border-top: 5px solid #8B0000;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 1s linear infinite;
-            margin: 10px auto;
-            z-index: 4;
-        }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         .fade-in {
             animation: fadeIn 1s ease-in forwards;
         }
@@ -140,7 +129,7 @@
             <h1 class="text-5xl font-bold text-yellow drop-shadow-none">Reserve Your Table</h1>
             <div class="zigzag mt-6"></div>
         </div>
-        <div class="form-container p-10 rounded-xl max-w-lg mx-auto fade-in">
+        <div class="form-container p-10 rounded-3xl max-w-lg mx-auto fade-in">
             <form id="reservationForm" action="${pageContext.request.contextPath}/reservations" method="post" class="space-y-8">
                 <div>
                     <label for="name" class="block text-lg font-medium text-maroon">NAME</label>
@@ -156,32 +145,31 @@
                     <label for="time" class="block text-lg font-medium text-maroon">TIME</label>
                     <select id="time" name="time" class="mt-2 p-3 w-full border border-maroon rounded-lg focus:ring-2 focus:ring-blue focus:border-blue" required>
                         <option value="" disabled selected>SELECT A TIME</option>
-                        <option value="09:30">9:30 AM</option>
-                        <option value="10:00">10:00 AM</option>
-                        <option value="10:30">10:30 AM</option>
-                        <option value="11:00">11:00 AM</option>
-                        <option value="11:30">11:30 AM</option>
-                        <option value="12:00">12:00 PM</option>
-                        <option value="12:30">12:30 PM</option>
-                        <option value="13:00">1:00 PM</option>
-                        <option value="13:30">1:30 PM</option>
-                        <option value="14:00">2:00 PM</option>
-                        <option value="14:30">2:30 PM</option>
-                        <option value="15:00">3:00 PM</option>
-                        <option value="15:30">3:30 PM</option>
-                        <option value="16:00">4:00 PM</option>
-                        <option value="16:30">4:30 PM</option>
-                        <option value="17:00">5:00 PM</option>
-                        <option value="17:30">5:30 PM</option>
-                        <option value="18:00">6:00 PM</option>
-                        <option value="18:30">6:30 PM</option>
-                        <option value="19:00">7:00 PM</option>
-                        <option value="19:30">7:30 PM</option>
-                        <option value="20:00">8:00 PM</option>
-                        <option value="20:30">8:30 PM</option>
-                        <option value="21:00">9:00 PM</option>
-                        <option value="21:30">9:30 PM</option>
-                        <option value="22:00">10:00 PM</option>
+                        <option value="09:30 AM">9:30 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="10:30 AM">10:30 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="11:30 AM">11:30 AM</option>
+                        <option value="12:00 PM">12:00 PM</option>
+                        <option value="12:30 PM">12:30 PM</option>
+                        <option value="13:00 PM">1:00 PM</option>
+                        <option value="13:30 PM">1:30 PM</option>
+                        <option value="14:00 PM">2:00 PM</option>
+                        <option value="14:30 PM">2:30 PM</option>
+                        <option value="15:00 PM">3:00 PM</option>
+                        <option value="15:30 PM">3:30 PM</option>
+                        <option value="16:00 PM">4:00 PM</option>
+                        <option value="16:30 PM">4:30 PM</option>
+                        <option value="17:00 PM">5:00 PM</option>
+                        <option value="17:30 PM">5:30 PM</option>
+                        <option value="18:00 PM">6:00 PM</option>
+                        <option value="18:30 PM">6:30 PM</option>
+                        <option value="19:00 PM">7:00 PM</option>
+                        <option value="19:30 PM">7:30 PM</option>
+                        <option value="20:00 PM">8:00 PM</option>
+                        <option value="20:30 PM">8:30 PM</option>
+                        <option value="21:00 PM">9:00 PM</option>
+                        <option value="21:30 PM">9:30 PM</option>
                     </select>
                     <p id="timeError" class="text-red-600 text-sm mt-1 hidden">Please select a valid time.</p>
                 </div>
@@ -192,7 +180,6 @@
                 </div>
                 <div class="text-center">
                     <button type="submit" id="submitBtn">Reserve a Table</button>
-                    <div id="spinner" class="spinner"></div>
                 </div>
             </form>
         </div>
@@ -215,143 +202,131 @@
         const timeError = document.getElementById('timeError');
         const partySizeError = document.getElementById('partySizeError');
         const submitBtn = document.getElementById('submitBtn');
-        const spinner = document.getElementById('spinner');
 
-        try {
-            // Real-time validation
-            nameInput.addEventListener('input', () => {
-                if (nameInput.value.length < 2) {
-                    nameError.classList.remove('hidden');
-                    nameInput.classList.add('border-red-600');
-                } else {
-                    nameError.classList.add('hidden');
-                    nameInput.classList.remove('border-red-600');
-                }
-            });
+        // Real-time validation
+        nameInput.addEventListener('input', () => {
+            if (nameInput.value.length < 2) {
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-red-600');
+            } else {
+                nameError.classList.add('hidden');
+                nameInput.classList.remove('border-red-600');
+            }
+        });
 
-            dateInput.addEventListener('change', () => {
-                const selectedDate = new Date(dateInput.value);
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                if (selectedDate <= today) {
-                    dateError.classList.remove('hidden');
-                    dateInput.classList.add('border-red-600');
-                } else {
-                    dateError.classList.add('hidden');
-                    dateInput.classList.remove('border-red-600');
-                }
-                dateInput.style.color = '#000000';
-            });
+        dateInput.addEventListener('change', () => {
+            const selectedDate = new Date(dateInput.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (selectedDate <= today) {
+                dateError.classList.remove('hidden');
+                dateInput.classList.add('border-red-600');
+            } else {
+                dateError.classList.add('hidden');
+                dateInput.classList.remove('border-red-600');
+            }
+            dateInput.style.color = '#000000';
+        });
 
-            timeSelect.addEventListener('change', () => {
-                if (!timeSelect.value) {
-                    timeError.classList.remove('hidden');
-                    timeSelect.classList.add('border-red-600');
-                } else {
-                    timeError.classList.add('hidden');
-                    timeSelect.classList.remove('border-red-600');
-                }
-                timeSelect.style.color = '#000000';
-            });
+        timeSelect.addEventListener('change', () => {
+            if (!timeSelect.value) {
+                timeError.classList.remove('hidden');
+                timeSelect.classList.add('border-red-600');
+            } else {
+                timeError.classList.add('hidden');
+                timeSelect.classList.remove('border-red-600');
+            }
+            timeSelect.style.color = '#000000';
+        });
 
-            partySizeInput.addEventListener('input', () => {
-                if (partySizeInput.value < 1) {
-                    partySizeError.classList.remove('hidden');
-                    partySizeInput.classList.add('border-red-600');
-                } else {
-                    partySizeError.classList.add('hidden');
-                    partySizeInput.classList.remove('border-red-600');
-                }
-            });
+        partySizeInput.addEventListener('input', () => {
+            if (partySizeInput.value < 1) {
+                partySizeError.classList.remove('hidden');
+                partySizeInput.classList.add('border-red-600');
+            } else {
+                partySizeError.classList.add('hidden');
+                partySizeInput.classList.remove('border-red-600');
+            }
+        });
 
-            form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', (e) => {
+            let hasError = false;
+
+            if (nameInput.value.length < 2) {
+                nameError.classList.remove('hidden');
+                nameInput.classList.add('border-red-600');
+                hasError = true;
+            }
+
+            const selectedDate = new Date(dateInput.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (selectedDate <= today) {
+                dateError.classList.remove('hidden');
+                dateInput.classList.add('border-red-600');
+                hasError = true;
+            }
+
+            if (!timeSelect.value) {
+                timeError.classList.remove('hidden');
+                timeSelect.classList.add('border-red-600');
+                hasError = true;
+            }
+
+            if (partySizeInput.value < 1) {
+                partySizeError.classList.remove('hidden');
+                partySizeInput.classList.add('border-red-600');
+                hasError = true;
+            }
+
+            if (hasError) {
                 e.preventDefault();
-
-                let hasError = false;
-
-                if (nameInput.value.length < 2) {
-                    nameError.classList.remove('hidden');
-                    nameInput.classList.add('border-red-600');
-                    hasError = true;
-                }
-
-                const selectedDate = new Date(dateInput.value);
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                if (selectedDate <= today) {
-                    dateError.classList.remove('hidden');
-                    dateInput.classList.add('border-red-600');
-                    hasError = true;
-                }
-
-                if (!timeSelect.value) {
-                    timeError.classList.remove('hidden');
-                    timeSelect.classList.add('border-red-600');
-                    hasError = true;
-                }
-
-                if (partySizeInput.value < 1) {
-                    partySizeError.classList.remove('hidden');
-                    partySizeInput.classList.add('border-red-600');
-                    hasError = true;
-                }
-
-                if (hasError) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Please fix the errors in the form before submitting!',
-                        confirmButtonColor: '#8B0000'
-                    });
-                    return;
-                }
-
-                const name = nameInput.value;
-                const date = dateInput.value;
-                const timeValue = timeSelect.value;
-                const partySize = partySizeInput.value;
-
-                const [hour, minute] = timeValue.split(':');
-                const period = parseInt(hour) < 12 ? 'AM' : 'PM';
-                const displayHour = hour % 12 || 12;
-                const formattedTime = `${displayHour}:${minute} ${period}`;
-
-                // First popup: Confirmation with input values
                 Swal.fire({
-                    title: 'Confirm Reservation',
-                    icon: 'question',
-                    showCancelButton: true,
-                    confirmButtonColor: '#8B0000',
-                    cancelButtonColor: '#666',
-                    confirmButtonText: 'Confirm',
-                    cancelButtonText: 'Cancel'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        // Second popup: Success message with checkmark
-                        Swal.fire({
-                            title: 'Reservation Confirmed',
-                            text: 'Your reservation has been successfully recorded!',
-                            icon: 'success',
-                            confirmButtonColor: '#8B0000',
-                            confirmButtonText: 'OK'
-                        }).then(() => {
-                            // After the success popup is closed, submit the form
-                            submitBtn.disabled = true;
-                            spinner.style.display = 'block';
-                            form.submit();
-                        });
-                    }
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Please fix the errors in the form before submitting!',
+                    confirmButtonColor: '#8B0000'
                 });
-            });
-        } catch (error) {
-            console.error('Form initialization error:', error);
+                return;
+            }
+
+            e.preventDefault();
             Swal.fire({
-                icon: 'error',
-                title: 'Error',
-                text: 'Something went wrong with the form. Please try refreshing the page.',
-                confirmButtonColor: '#8B0000'
+                title: 'Confirm Reservation',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#8B0000',
+                cancelButtonColor: '#666',
+                confirmButtonText: 'Confirm',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit(); // Submit the form directly
+                }
             });
-        }
+        });
+
+        // Check for success message from server
+        <c:if test="${not empty success}">
+        Swal.fire({
+            title: 'Reservation Confirmed',
+            text: 'Your reservation has been successfully recorded!',
+            icon: 'success',
+            confirmButtonColor: '#8B0000',
+            confirmButtonText: 'OK'
+        }).then(() => {
+            form.reset(); // Reset form after success
+        });
+        </c:if>
+
+        <c:if test="${not empty error}">
+        Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: '${error}',
+            confirmButtonColor: '#8B0000'
+        });
+        </c:if>
     });
 </script>
 

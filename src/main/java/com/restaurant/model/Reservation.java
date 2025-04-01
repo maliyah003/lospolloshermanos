@@ -53,7 +53,22 @@ public class Reservation {
     }
 
     public static Reservation fromString(String line) {
-        String[] parts = line.split(",");
-        return new Reservation(parts[0], parts[1], parts[2], Integer.parseInt(parts[3]));
+        try {
+            String[] parts = line.split(",");
+            if (parts.length != 4) {
+                throw new IllegalArgumentException("Invalid reservation format: " + line);
+            }
+            String name = parts[0].trim();
+            String date = parts[1].trim();
+            String time = parts[2].trim();
+            int partySize = Integer.parseInt(parts[3].trim());
+            if (name.isEmpty() || date.isEmpty() || time.isEmpty()) {
+                throw new IllegalArgumentException("Reservation fields cannot be empty: " + line);
+            }
+            return new Reservation(name, date, time, partySize);
+        } catch (Exception e) {
+            System.err.println("Error parsing reservation: " + e.getMessage());
+            return null; // Skip invalid entries
+        }
     }
 }

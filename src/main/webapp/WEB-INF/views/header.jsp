@@ -12,11 +12,11 @@
     </div>
     <!-- Right Section: Navigation Links -->
     <div class="flex space-x-6">
-      <a href="${pageContext.request.contextPath}/home" class="nav-link text-yellow hover:text-maroon transition duration-300 text-2xl">HOME</a>
-      <a href="${pageContext.request.contextPath}/index.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-2xl">RESERVE</a>
-      <a href="${pageContext.request.contextPath}/reservations" class="nav-link text-yellow hover:text-maroon transition duration-300 text-2xl">RESERVATIONS</a>
-      <a href="${pageContext.request.contextPath}/home" class="nav-link text-yellow hover:text-maroon transition duration-300 text-2xl">LOGIN</a>
-      <a href="${pageContext.request.contextPath}/admin" class="nav-link text-yellow hover:text-maroon transition duration-300 text-2xl">ADMIN</a>
+      <a href="${pageContext.request.contextPath}/home" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">HOME</a>
+      <a href="${pageContext.request.contextPath}/index.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">RESERVE</a>
+      <a href="${pageContext.request.contextPath}/contact.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">CONTACT</a>
+      <a href="${pageContext.request.contextPath}/home" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">LOGIN</a>
+      <a href="${pageContext.request.contextPath}/admin" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">ADMIN</a>
 
     </div>
   </div>
@@ -24,8 +24,8 @@
 
 <style>
   @font-face {
-    font-family: 'JI Burrito';
-    src: url('${pageContext.request.contextPath}/fonts/JI Burrito.ttf') format('truetype');
+    font-family: 'Shannon Extra Bold Regular';
+    src: url('${pageContext.request.contextPath}/fonts/Shannon Extra Bold Regular.ttf') format('truetype');
   }
   .header-bar {
     background: #2979d8; /* Blue background */
@@ -54,7 +54,7 @@
     margin-left: 150px;/* Vertically center the text within the 60px header */
   }
   .nav-link {
-    font-family: 'JI Burrito', sans-serif;
+    font-family: 'Shannon Extra Bold Regular', sans-serif;
     line-height: 80px; /* Vertically center the links within the 60px header */
   }
   /* Ensure the logo pops out from the bottom */
