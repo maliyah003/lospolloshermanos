@@ -15,7 +15,7 @@
       <a href="${pageContext.request.contextPath}/home" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">HOME</a>
       <a href="${pageContext.request.contextPath}/index.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">RESERVE</a>
       <a href="${pageContext.request.contextPath}/contact.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">CONTACT</a>
-      <a href="${pageContext.request.contextPath}/home" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">LOGIN</a>
+      <a href="${pageContext.request.contextPath}/customerLogin.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">LOGIN</a>
       <a href="${pageContext.request.contextPath}/admin" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">ADMIN</a>
 
     </div>

@@ -83,7 +83,7 @@
       font-family: 'JI Burrito', sans-serif;
       position: absolute;
       text-align: center;
-      top: 25%;
+      top: 20%;
       left: 60%;
       transform: translateX(-50%);
       z-index: 3;
@@ -185,10 +185,10 @@
 <div class="hero-section fade-in">
   <div class="hero-content">
     <div class="hero-text">
-      <p class="text-4xl mb-1.5">" Yes, the old ways are still best at</p>
-      <p class="text-4xl mb-1.5">LOS POLLOS HERMANOS.</p>
-      <p class="text-4xl mb-10">But don't take my word for it. One taste, and you'll know. "</p>
-      <p class="text-2xl mb-10">~ Excerpt from the Los Pollos Hermanos ~</p>
+      <p class="text-5xl mb-1.5">" Yes, the old ways are still best at</p>
+      <p class="text-5xl mb-1.5">LOS POLLOS HERMANOS.</p>
+      <p class="text-5xl mb-10">But don't take my word for it. One taste, and you'll know. "</p>
+      <p class="text-3xl mb-10">~ Unknown, Breaking Bad Universe ~</p>
     </div>
     <div class="hero-button">
       <p class="button-pretext">Taste the Los Pollos Hermanos</p>
