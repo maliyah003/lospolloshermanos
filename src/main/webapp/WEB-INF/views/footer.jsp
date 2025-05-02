@@ -1,5 +1,16 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<footer class="bg-blue text-white py-6 mt-12">
+<style>
+  @font-face {
+    font-family: 'JIBurrito';
+    src: url('${pageContext.request.contextPath}/fonts/JI Burrito.ttf') format('truetype');
+  }
+
+  .custom-footer {
+    font-family: 'JIBurrito', sans-serif;
+  }
+</style>
+
+<footer class="bg-blue text-white py-6 mt-12 custom-footer">
   <div class="container mx-auto text-center">
     <div class="zigzag mb-4"></div>
     <p class="text-lg">&copy; 2025 LOS POLLOS HERMANOS LK. ALL RIGHTS RESERVED.</p>

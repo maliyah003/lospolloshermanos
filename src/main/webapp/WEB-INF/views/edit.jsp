@@ -2,17 +2,21 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <html>
 <head>
-  <link rel="icon" type="image/png" href="images/Favicon.png">
+  <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/images/Favicon.png">
   <title>Los Pollos Hermanos - Edit Reservation</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     @font-face {
+      font-family: 'Shannon Extra Bold Regular';
+      src: url('${pageContext.request.contextPath}/fonts/Shannon Extra Bold Regular.ttf') format('truetype');
+    }
+    @font-face {
       font-family: 'JI Burrito';
       src: url('${pageContext.request.contextPath}/fonts/JI Burrito.ttf') format('truetype');
     }
     body {
-      font-family: 'JI Burrito', sans-serif;
+      font-family: 'Shannon Extra Bold Regular', sans-serif;
       background: linear-gradient(to bottom, #FFC107, #FFD54F);
       margin: 0;
       min-height: 100vh;
@@ -40,7 +44,11 @@
     .form-container:hover {
       transform: translateY(-5px);
     }
+    .shannon-font {
+      font-family: 'Shannon Extra Bold Regular', sans-serif;
+    }
     #submitBtn {
+      font-family: 'JI Burrito', sans-serif;
       background: linear-gradient(45deg, #8B0000, #A52A2A);
       border: 2px solid #2979d8;
       padding: 14px 28px;
@@ -74,24 +82,24 @@
   <div class="text-center mb-12 fade-in">
     <div class="my-20"></div>
     <div class="zigzag mb-6"></div>
-    <h1 class="text-5xl font-bold text-maroon drop-shadow-lg">Edit Reservation</h1>
+    <h1 class="text-5xl font-bold text-maroon drop-shadow-lg shannon-font">Edit Reservation</h1>
     <div class="zigzag mt-6"></div>
   </div>
   <div class="form-container p-10 rounded-xl max-w-lg mx-auto fade-in">
     <form id="editForm" action="${pageContext.request.contextPath}/reservations/edit" method="post" class="space-y-8">
       <input type="hidden" name="index" value="${index}">
       <div>
-        <label for="name" class="block text-lg font-medium text-maroon">Name</label>
+        <label for="name" class="block text-lg font-medium shannon-font text-maroon">Name</label>
         <input type="text" id="name" name="name" value="${reservation.name}" class="mt-2 p-3 w-full border border-maroon rounded-lg focus:ring-2 focus:ring-blue focus:border-blue" required>
-        <p id="nameError" class="text-red-600 text-sm mt-1 hidden">Name must be at least 2 characters long.</p>
+        <p id="nameError" class="text-red-600 text-sm shannon-font mt-1 hidden">Name must be at least 2 characters long.</p>
       </div>
       <div>
-        <label for="date" class="block text-lg font-medium text-maroon">Date</label>
+        <label for="date" class="block text-lg font-medium shannon-font text-maroon">Date</label>
         <input type="date" id="date" name="date" value="${reservation.date}" class="mt-2 p-3 w-full border border-maroon rounded-lg focus:ring-2 focus:ring-blue focus:border-blue" required>
         <p id="dateError" class="text-red-600 text-sm mt-1 hidden">Please select a future date.</p>
       </div>
       <div>
-        <label for="time" class="block text-lg font-medium text-maroon">Time</label>
+        <label for="time" class="block text-lg font-medium shannon-font text-maroon">Time</label>
         <select id="time" name="time" class="mt-2 p-3 w-full border border-maroon rounded-lg focus:ring-2 focus:ring-blue focus:border-blue" required>
           <option value="" disabled>Select a time</option>
           <option value="09:30 AM" ${reservation.time == '09:30' ? 'selected' : ''}>9:30 AM</option>
@@ -120,20 +128,17 @@
           <option value="21:00 PM" ${reservation.time == '21:00' ? 'selected' : ''}>9:00 PM</option>
           <option value="21:30 PM" ${reservation.time == '21:30' ? 'selected' : ''}>9:30 PM</option>
         </select>
-        <p id="timeError" class="text-red-600 text-sm mt-1 hidden">Please select a valid time.</p>
+        <p id="timeError" class="text-red-600 text-sm shannon-font mt-1 hidden">Please select a valid time.</p>
       </div>
       <div>
-        <label for="partySize" class="block text-lg font-medium text-maroon">Party Size</label>
+        <label for="partySize" class="block text-lg shannon-font font-medium text-maroon">Party Size</label>
         <input type="number" id="partySize" name="partySize" value="${reservation.partySize}" min="1" class="mt-2 p-3 w-full border border-maroon rounded-lg focus:ring-2 focus:ring-blue focus:border-blue" required>
-        <p id="partySizeError" class="text-red-600 text-sm mt-1 hidden">Party size must be at least 1.</p>
+        <p id="partySizeError" class="text-red-600 shannon-font text-sm mt-1 hidden">Party size must be at least 1.</p>
       </div>
       <div class="text-center">
         <button type="submit" id="submitBtn">Update Reservation</button>
       </div>
     </form>
-  </div>
-  <div class="text-center mt-8">
-    <a href="${pageContext.request.contextPath}/admin" class="text-maroon hover:text-blue transition duration-300 text-lg font-semibold">Back to Reservations</a>
   </div>
 </div>
 

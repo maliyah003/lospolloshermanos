@@ -5,6 +5,7 @@ public class Reservation {
     private String date;
     private String time;
     private int partySize;
+    private String username; // New field to store the username of the user who made the reservation
 
     public Reservation() {}
 
@@ -13,6 +14,14 @@ public class Reservation {
         this.date = date;
         this.time = time;
         this.partySize = partySize;
+    }
+
+    public Reservation(String name, String date, String time, int partySize, String username) {
+        this.name = name;
+        this.date = date;
+        this.time = time;
+        this.partySize = partySize;
+        this.username = username;
     }
 
     public String getName() {
@@ -47,25 +56,34 @@ public class Reservation {
         this.partySize = partySize;
     }
 
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
     @Override
     public String toString() {
-        return name + "," + date + "," + time + "," + partySize;
+        return name + "," + date + "," + time + "," + partySize + "," + (username != null ? username : "");
     }
 
     public static Reservation fromString(String line) {
         try {
             String[] parts = line.split(",");
-            if (parts.length != 4) {
+            if (parts.length < 4) {
                 throw new IllegalArgumentException("Invalid reservation format: " + line);
             }
             String name = parts[0].trim();
             String date = parts[1].trim();
             String time = parts[2].trim();
             int partySize = Integer.parseInt(parts[3].trim());
+            String username = parts.length > 4 ? parts[4].trim() : null;
             if (name.isEmpty() || date.isEmpty() || time.isEmpty()) {
                 throw new IllegalArgumentException("Reservation fields cannot be empty: " + line);
             }
-            return new Reservation(name, date, time, partySize);
+            return new Reservation(name, date, time, partySize, username);
         } catch (Exception e) {
             System.err.println("Error parsing reservation: " + e.getMessage());
             return null; // Skip invalid entries

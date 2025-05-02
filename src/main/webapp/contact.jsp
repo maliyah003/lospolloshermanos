@@ -3,9 +3,8 @@
 <html>
 <head>
     <link rel="icon" type="image/png" href="images/Favicon.png">
-    <title>Los Pollos Hermanos - Table Reservation</title>
+    <title>Los Pollos Hermanos - Contact Us</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <style>
         @font-face {
             font-family: 'JI Burrito';
@@ -23,25 +22,13 @@
             display: flex;
             flex-direction: column;
         }
-        .header-bar {
-            background: #3977d6;
-            padding: 1rem 0;
-        }
-        .zigzag {
-            width: 120px;
-            height: 12px;
-            background: linear-gradient(45deg, transparent 45%, #FFD54F 45%, #f8c625 55%, transparent 55%),
-            linear-gradient(-45deg, transparent 45%, #FFD54F 45%, #f8c625 55%, transparent 55%);
-            background-size: 24px 24px;
-            margin: 0 auto;
-        }
+
         .hero-section {
-            background: url('${pageContext.request.contextPath}/images/indexback2.png') no-repeat center center/cover;
-            height: 100vh;
-            width: 100vw;
+            background: url('${pageContext.request.contextPath}/images/Contact.png') no-repeat center center/cover;
+            min-height: 100vh;
+            width: 100%;
             position: relative;
             color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
             z-index: 0;
         }
         .hero-section::before {
@@ -58,31 +45,79 @@
             position: relative;
             z-index: 2;
         }
+        .shannon-font {
+            font-family: 'Shannon Extra Bold Regular', sans-serif;
+        }
+
+        .contact-card h2 {
+            font-family: 'Shannon Extra Bold Regular', sans-serif;
+        }
+        label {
+            font-family: 'Shannon Extra Bold Regular', sans-serif;
+        }
+        /* Fade-in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+        .fade-in-delay-1 {
+            animation: fadeIn 1s ease-in-out 0.3s forwards;
+            opacity: 0;
+        }
+        .fade-in-delay-2 {
+            animation: fadeIn 1s ease-in-out 0.6s forwards;
+            opacity: 0;
+        }
     </style>
 </head>
 <body class="text-black">
 <jsp:include page="WEB-INF/views/header.jsp"/>
-<div class="hero-section fade-in">
-    <div class="my-20"></div>
-    <div class="container mx-auto p-8 flex-grow">
-        <div class="text-center mb-12 fade-in">
-            <div class="zigzag mb-6"></div>
-            <h1 class="text-5xl font-bold text-yellow drop-shadow-none">Contct Us</h1>
-            <div class="zigzag mt-6"></div>
-            <div class="my-40"></div>
-            <div class="sketchfab-embed-wrapper"> <iframe title="HERMANO LOS POLOS" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/c32bae401ce04b70b9cccc989e006de8/embed?autospin=1&preload=1&transparent=1&dnt=1"> </iframe> </div>
+
+<div class="hero-section flex items-center justify-center">
+    <div class="container px-4 py-12">
+        <div class="flex flex-col items-center text-center text-black mt-20">
+            <h2 class="text-4xl text-maroon md:text-3xl font-bold mb-4 drop-shadow-lg shannon-font fade-in">
+                Get in touch with us for any query you may have for us!
+            </h2>
+
+            <div class="border-2 border-yellow rounded-xl px-10 py-6 shadow-xl max-w-md w-full fade-in-delay-1">
+                <h3 class="text-2xl font-extrabold text-white mb-4 shannon-font drop-shadow-xl">LOS POLLOS HERMANOS LK</h3>
+                <div class="flex items-center justify-center mb-2 space-x-3">
+                    <span class="text-xl font-medium text-white shannon-font drop-shadow-xl">011 5 555 555</span>
+                </div>
+                <div class="flex items-center justify-center space-x-3">
+                    <span class="text-xl font-medium text-white shannon-font drop-shadow-xl">info@lospolloshermanos.lk</span>
+                </div>
+            </div>
+            <div class="my-5"></div>
+            <p class="text-4xl text-maroon md:text-2xl font-bold mb-4 drop-shadow-lg fade-in-delay-2">FLIPPING ANSWERS FASTER THAN OUR GRILLS.</p>
         </div>
     </div>
 </div>
 
 <jsp:include page="WEB-INF/views/footer.jsp"/>
 
-
-
-
-    <script>
-    tailwind.config = { theme: { extend: { colors: { 'yellow': '#FFC107', 'blue': '#3977d6', 'maroon': '#8B0000' } } } }
-    </script>
-
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'yellow': '#FFC107',
+                    'blue': '#3977d6',
+                    'maroon': '#8B0000'
+                }
+            }
+        }
+    }
+</script>
 </body>
 </html>

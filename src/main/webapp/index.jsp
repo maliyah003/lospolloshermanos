@@ -89,7 +89,7 @@
             -moz-appearance: menulist;
             appearance: menulist;
         }
-        #submitBtn {
+        #selectTableBtn {
             font-family: 'JI Burrito', sans-serif !important;
             background: linear-gradient(45deg, #8B0000, #A52A2A);
             border: 2px solid #3977d6;
@@ -103,13 +103,13 @@
             position: relative;
             z-index: 4;
         }
-        #submitBtn:hover {
+        #selectTableBtn:hover {
             background: linear-gradient(45deg, #3977d6, #0047AB);
             color: #FFFFFF;
             transform: scale(1.1);
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
         }
-        #submitBtn:disabled {
+        #selectTableBtn:disabled {
             background: #666;
             cursor: not-allowed;
         }
@@ -130,7 +130,7 @@
             <div class="zigzag mt-6"></div>
         </div>
         <div class="form-container p-10 rounded-3xl max-w-lg mx-auto fade-in">
-            <form id="reservationForm" action="${pageContext.request.contextPath}/reservations" method="post" class="space-y-8">
+            <form id="reservationForm" action="${pageContext.request.contextPath}/tables.jsp" method="get" class="space-y-8">
                 <div>
                     <label for="name" class="block text-lg font-medium text-maroon">NAME</label>
                     <input type="text" id="name" name="name" class="mt-2 p-3 w-full border border-maroon rounded-lg focus:ring-2 focus:ring-blue focus:border-blue" required>
@@ -145,31 +145,31 @@
                     <label for="time" class="block text-lg font-medium text-maroon">TIME</label>
                     <select id="time" name="time" class="mt-2 p-3 w-full border border-maroon rounded-lg focus:ring-2 focus:ring-blue focus:border-blue" required>
                         <option value="" disabled selected>SELECT A TIME</option>
-                        <option value="09:30 AM">9:30 AM</option>
+                        <option value="09:30 AM">09:30 AM</option>
                         <option value="10:00 AM">10:00 AM</option>
                         <option value="10:30 AM">10:30 AM</option>
                         <option value="11:00 AM">11:00 AM</option>
                         <option value="11:30 AM">11:30 AM</option>
                         <option value="12:00 PM">12:00 PM</option>
                         <option value="12:30 PM">12:30 PM</option>
-                        <option value="13:00 PM">1:00 PM</option>
-                        <option value="13:30 PM">1:30 PM</option>
-                        <option value="14:00 PM">2:00 PM</option>
-                        <option value="14:30 PM">2:30 PM</option>
-                        <option value="15:00 PM">3:00 PM</option>
-                        <option value="15:30 PM">3:30 PM</option>
-                        <option value="16:00 PM">4:00 PM</option>
-                        <option value="16:30 PM">4:30 PM</option>
-                        <option value="17:00 PM">5:00 PM</option>
-                        <option value="17:30 PM">5:30 PM</option>
-                        <option value="18:00 PM">6:00 PM</option>
-                        <option value="18:30 PM">6:30 PM</option>
-                        <option value="19:00 PM">7:00 PM</option>
-                        <option value="19:30 PM">7:30 PM</option>
-                        <option value="20:00 PM">8:00 PM</option>
-                        <option value="20:30 PM">8:30 PM</option>
-                        <option value="21:00 PM">9:00 PM</option>
-                        <option value="21:30 PM">9:30 PM</option>
+                        <option value="01:00 PM">01:00 PM</option>
+                        <option value="01:30 PM">01:30 PM</option>
+                        <option value="02:00 PM">02:00 PM</option>
+                        <option value="02:30 PM">02:30 PM</option>
+                        <option value="03:00 PM">03:00 PM</option>
+                        <option value="03:30 PM">03:30 PM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="04:30 PM">04:30 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                        <option value="05:30 PM">05:30 PM</option>
+                        <option value="06:00 PM">06:00 PM</option>
+                        <option value="06:30 PM">06:30 PM</option>
+                        <option value="07:00 PM">07:00 PM</option>
+                        <option value="07:30 PM">07:30 PM</option>
+                        <option value="08:00 PM">08:00 PM</option>
+                        <option value="08:30 PM">08:30 PM</option>
+                        <option value="09:00 PM">09:00 PM</option>
+                        <option value="09:30 PM">09:30 PM</option>
                     </select>
                     <p id="timeError" class="text-red-600 text-sm mt-1 hidden">Please select a valid time.</p>
                 </div>
@@ -179,7 +179,7 @@
                     <p id="partySizeError" class="text-red-600 text-sm mt-1 hidden">PARTY SIZE MUST BE AT LEAST 1.</p>
                 </div>
                 <div class="text-center">
-                    <button type="submit" id="submitBtn">Reserve a Table</button>
+                    <button type="submit" id="selectTableBtn">Select Table</button>
                 </div>
             </form>
         </div>
@@ -201,7 +201,7 @@
         const dateError = document.getElementById('dateError');
         const timeError = document.getElementById('timeError');
         const partySizeError = document.getElementById('partySizeError');
-        const submitBtn = document.getElementById('submitBtn');
+        const selectTableBtn = document.getElementById('selectTableBtn');
 
         // Real-time validation
         nameInput.addEventListener('input', () => {
@@ -289,21 +289,6 @@
                 });
                 return;
             }
-
-            e.preventDefault();
-            Swal.fire({
-                title: 'Confirm Reservation',
-                icon: 'question',
-                showCancelButton: true,
-                confirmButtonColor: '#8B0000',
-                cancelButtonColor: '#666',
-                confirmButtonText: 'Confirm',
-                cancelButtonText: 'Cancel'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    form.submit(); // Submit the form directly
-                }
-            });
         });
 
         // Check for success message from server
