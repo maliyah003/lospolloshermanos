@@ -16,7 +16,7 @@
 %>
 <html>
 <head>
-  <link rel="icon" type="image/png" href="images/Favicon.png">
+  <link rel="icon" type="image/png" href="${pageContext.request.contextPath}/images/Favicon.png">
   <title>Los Pollos Hermanos - Home</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -71,7 +71,7 @@
       width: 100vw;
       position: relative;
       color: white;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      text-shadow: 2px 2px 4px rgba(0 0 0 / 0.7);
     }
     .hero-section::before {
       content: '';
@@ -80,7 +80,7 @@
       left: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.0);
+      background: rgba(0 0 0 / 0.0);
       z-index: 1;
     }
     .hero-content {
@@ -110,7 +110,7 @@
       font-family: 'JI Burrito', sans-serif;
       font-size: 3rem;
       color: #FFC107;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      text-shadow: 1px 1px 2px rgba(0 0 0 / 0.5);
       margin-bottom: 2px;
     }
     .hero-title, .cta-btn, .section-title, .footer-text {
@@ -122,25 +122,28 @@
       padding: 14px 28px;
       font-size: 1.6rem;
       color: #FFC107;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+      text-shadow: 1px 1px 2px rgba(0 0 0 / 0.5);
       border-radius: 12px;
       transition: all 0.3s ease;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 10px rgba(0 0 0 / 0.3);
     }
     .cta-btn:hover {
       background: linear-gradient(45deg, #2979d8, #0047AB);
       color: #FFFFFF;
       transform: scale(1.1);
-      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 15px rgba(0 0 0 / 0.4);
     }
     .feature-card, .feedback-card {
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255 255 255 / 0.95);
       border: 2px solid #8B0000;
+      border-radius: 12px;
       transition: all 0.3s ease;
+      padding: 1.5rem;
+      box-shadow: 0 4px 10px rgba(0 0 0 / 0.1);
     }
     .feature-card:hover, .feedback-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 10px 20px rgba(0 0 0 / 0.2);
     }
     .fade-in {
       animation: fadeIn 1s ease-in forwards;
@@ -180,79 +183,93 @@
     }
     .feedback-container {
       position: relative;
-      overflow: hidden;
       width: 100%;
-      max-width: 900px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 40px;
     }
     .feedback-slider {
       display: flex;
-      transition: transform 0.5s ease-in-out;
-      gap: 20px;
+      flex-wrap: nowrap;
+      gap: 32px;
     }
     .feedback-card {
-      flex: 0 0 50%; /* Show two cards at a time */
+      flex: 0 0 calc(33.333% - 21.33px);
       box-sizing: border-box;
-      padding: 1.5rem;
-      margin: 0.5rem;
-      border-radius: 12px;
-      background: linear-gradient(145deg, #ffffff, #f0f0f0);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
       text-align: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      min-height: 200px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .feedback-card.visible {
+      display: flex;
     }
     .feedback-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 8px 20px rgba(0 0 0 / 0.15);
     }
     .feedback-nav {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
+      background: rgba(255 255 255 / 0.9);
       color: #8B0000;
-      border: none;
-      padding: 0.75rem;
+      border: 2px solid #8B0000;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      z-index: 10;
-      font-size: 1.25rem;
-      transition: color 0.3s ease;
+      z-index: 20;
+      font-size: 1.5rem;
+      transition: all 0.3s ease;
     }
     .feedback-nav:hover {
-      color: #A52A2A;
+      background: #8B0000;
+      color: #FFFFFF;
     }
-    .prev-btn {
-      left: -30px;
+    .feedback-nav:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
-    .next-btn {
-      right: -30px;
+    #prevFeedbackBtn {
+      left: 10px;
+    }
+    #nextFeedbackBtn {
+      right: 10px;
     }
     .feedback-card h3 {
       font-size: 1.5rem;
       color: #8B0000;
       margin-bottom: 0.5rem;
+      font-family: 'Shannon Extra Bold', sans-serif;
     }
     .feedback-card p {
       font-size: 1rem;
       color: #333;
       margin-bottom: 0.5rem;
+      font-family: 'Shannon Extra Bold', sans-serif;
     }
-    .feedback-card .rating {
-      font-size: 0.9rem;
-      color: #666;
+    .star-rating {
+      color: #FFC107;
+      font-size: 1rem;
+      margin-top: 0.5rem;
     }
     @media (max-width: 768px) {
       .feedback-card {
-        flex: 0 0 80%;
+        flex: 0 0 calc(80% - 21.33px);
       }
       .feedback-container {
         padding: 0 20px;
       }
-      .prev-btn {
-        left: -10px;
+      #prevFeedbackBtn {
+        left: 5px;
       }
-      .next-btn {
-        right: -10px;
+      #nextFeedbackBtn {
+        right: 5px;
       }
     }
   </style>
@@ -361,7 +378,7 @@
     </div>
   </div>
 </div>
-<div class="my-40"></div>
+<div class="my-20"></div>
 
 <!-- Testimonial Section -->
 <div class="text-center my-12 fade-in">
@@ -372,30 +389,34 @@
 
 <!-- Feedback Section -->
 <div class="feedback-container fade-in">
-  <button class="feedback-nav prev-btn">❮</button>
-  <div class="feedback-slider">
+  <button id="prevFeedbackBtn" class="feedback-nav prev-btn"><</button>
+  <div class="feedback-slider" id="feedbackSlider">
     <c:if test="${not empty feedbacks}">
       <c:forEach var="feedback" items="${feedbacks}">
         <div class="feedback-card">
-          <h3>${feedback.username}</h3>
-          <p>"${feedback.comment}"</p>
-          <p class="rating">Rating: ${feedback.rating}/5</p>
+          <h3 class="text-2xl font-bold text-maroon mb-2">${feedback.username}</h3>
+          <p class="text-maroon">"${feedback.comment}"</p>
+          <div class="star-rating">
+            <c:forEach begin="1" end="${feedback.rating}">★</c:forEach>
+            <c:forEach begin="${feedback.rating + 1}" end="5">☆</c:forEach>
+          </div>
         </div>
       </c:forEach>
     </c:if>
     <c:if test="${empty feedbacks}">
       <div class="feedback-card">
-        <h3>No Feedback Available</h3>
-        <p>Be the first to share your experience!</p>
+        <h3 class="text-2xl font-bold text-maroon mb-2">No Feedback Available</h3>
+        <p class="text-maroon">Be the first to share your experience!</p>
       </div>
     </c:if>
   </div>
-  <button class="feedback-nav next-btn">❯</button>
+  <button id="nextFeedbackBtn" class="feedback-nav next-btn">></button>
 </div>
+<div class="my-10"></div>
 <div class="text-center mt-6">
-  <a href="${pageContext.request.contextPath}/feedback/add" class="cta-btn">Add Your Feedback</a>
+  <a href="${pageContext.request.contextPath}/feedback/add" id="addFeedbackLink" class="cta-btn">Add Your Feedback</a>
 </div>
-<div class="my-40"></div>
+<div class="my-10"></div>
 
 <!-- Footer -->
 <footer class="bg-blue text-white py-6 mt-12">
@@ -429,46 +450,150 @@
       confirmButtonText: 'Let’s Eat!'
     });
 
-    // Feedback slider functionality
-    const slider = document.querySelector('.feedback-slider');
-    const cards = document.querySelectorAll('.feedback-card');
-    const totalCards = cards.length;
-    let currentIndex = 0;
-
-    function updateSliderPosition() {
-      const cardWidth = cards[0].offsetWidth + 20; // Including gap
-      slider.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
+    // Check authentication status via AJAX
+    const addFeedbackLink = document.getElementById('addFeedbackLink');
+    if (addFeedbackLink) {
+      addFeedbackLink.addEventListener('click', async (event) => {
+        event.preventDefault();
+        try {
+          const response = await fetch('${pageContext.request.contextPath}/auth/check', {
+            method: 'GET',
+            credentials: 'same-origin'
+          });
+          const data = await response.json();
+          if (data.isAuthenticated) {
+            window.location.href = '${pageContext.request.contextPath}/feedback/add';
+          } else {
+            Swal.fire({
+              icon: 'warning',
+              title: 'Login Required',
+              text: 'Please log in to add your feedback.',
+              confirmButtonColor: '#8B0000',
+              confirmButtonText: 'Go to Login',
+              showCancelButton: true,
+              cancelButtonColor: '#666',
+              cancelButtonText: 'Cancel'
+            }).then((result) => {
+              if (result.isConfirmed) {
+                window.location.href = '${pageContext.request.contextPath}/login?redirect=feedback';
+              }
+            });
+          }
+        } catch (error) {
+          console.error('Error checking authentication:', error);
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text: 'Failed to verify login status. Please try again.',
+            confirmButtonColor: '#8B0000'
+          });
+        }
+      });
+    } else {
+      console.error('Add Feedback link not found');
     }
 
-    document.querySelector('.next-btn').addEventListener('click', () => {
-      if (currentIndex < totalCards - 2) {
-        currentIndex++;
-      } else {
-        currentIndex = 0;
-      }
-      updateSliderPosition();
-    });
+    // Feedback slider functionality
+    const slider = document.getElementById('feedbackSlider');
+    const prevBtn = document.getElementById('prevFeedbackBtn');
+    const nextBtn = document.getElementById('nextFeedbackBtn');
+    const cards = document.querySelectorAll('.feedback-card');
+    const totalCards = cards.length;
+    const cardsPerView = 3;
+    let currentIndex = 0;
 
-    document.querySelector('.prev-btn').addEventListener('click', () => {
+    console.log(`Slider initialized: totalCards=${totalCards}, cardsPerView=${cardsPerView}`);
+
+    function updateSlider() {
+      console.log(`Updating slider: currentIndex=${currentIndex}`);
+      if (totalCards <= cardsPerView) {
+        prevBtn.style.display = 'none';
+        nextBtn.style.display = 'none';
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        cards.forEach(card => card.classList.add('visible'));
+        return;
+      }
+
+      // Show only the current set of cards
+      cards.forEach((card, index) => {
+        if (index >= currentIndex && index < currentIndex + cardsPerView) {
+          card.classList.add('visible');
+        } else {
+          card.classList.remove('visible');
+        }
+      });
+
+      // Update button states
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex >= totalCards - cardsPerView;
+      prevBtn.style.display = 'block';
+      nextBtn.style.display = 'block';
+      console.log(`Buttons updated: prevDisabled=${prevBtn.disabled}, nextDisabled=${nextBtn.disabled}`);
+    }
+
+    function navigateNext() {
+      if (currentIndex < totalCards - cardsPerView) {
+        currentIndex += cardsPerView;
+        console.log('Next clicked: currentIndex=', currentIndex);
+        updateSlider();
+      } else {
+        console.log('Next button disabled: at end of slider');
+      }
+    }
+
+    function navigatePrev() {
       if (currentIndex > 0) {
-        currentIndex--;
+        currentIndex -= cardsPerView;
+        console.log('Prev clicked: currentIndex=', currentIndex);
+        updateSlider();
       } else {
-        currentIndex = totalCards - 2;
+        console.log('Prev button disabled: at start of slider');
       }
-      updateSliderPosition();
-    });
+    }
 
-    window.addEventListener('resize', updateSliderPosition);
+    // Bind event listeners
+    if (slider && prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        console.log('Prev button clicked');
+        navigatePrev();
+      });
+      nextBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        console.log('Next button clicked');
+        navigateNext();
+      });
+      console.log('Event listeners bound to prevBtn and nextBtn');
+    } else {
+      console.error('Slider elements missing:', {
+        slider: !!slider,
+        prevBtn: !!prevBtn,
+        nextBtn: !!nextBtn,
+        cards: cards.length
+      });
+    }
+
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      console.log('Window resized, updating slider');
+      updateSlider();
+    });
 
     // Auto-slide every 5 seconds
-    setInterval(() => {
-      if (currentIndex < totalCards - 2) {
-        currentIndex++;
-      } else {
-        currentIndex = 0;
-      }
-      updateSliderPosition();
-    }, 5000);
+    if (totalCards > cardsPerView) {
+      setInterval(() => {
+        if (currentIndex < totalCards - cardsPerView) {
+          navigateNext();
+        } else {
+          currentIndex = 0;
+          updateSlider();
+        }
+      }, 5000);
+    }
+
+    // Initial setup
+    updateSlider();
   });
 </script>
 </body>

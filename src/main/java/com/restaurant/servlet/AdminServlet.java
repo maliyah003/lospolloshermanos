@@ -4,6 +4,7 @@ import com.restaurant.model.Admin;
 import com.restaurant.model.Reservation;
 import com.restaurant.model.User;
 import com.restaurant.service.AdminService;
+import com.restaurant.service.MenuService;
 import com.restaurant.service.ReservationService;
 import com.restaurant.service.TableService;
 import com.restaurant.service.UserService;
@@ -24,6 +25,13 @@ public class AdminServlet extends HttpServlet {
     private final TableService tableService = TableService.getInstance();
     private final AdminService adminService = AdminService.getInstance();
     private final UserService userService = UserService.getInstance();
+
+    @Override
+    public void init() throws ServletException {
+        super.init();
+        // Initialize MenuService with ServletContext
+        MenuService.getInstance(getServletContext());
+    }
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

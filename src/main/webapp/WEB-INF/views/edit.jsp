@@ -109,24 +109,24 @@
           <option value="11:30 AM" ${reservation.time == '11:30' ? 'selected' : ''}>11:30 AM</option>
           <option value="12:00 PM" ${reservation.time == '12:00' ? 'selected' : ''}>12:00 PM</option>
           <option value="12:30 PM" ${reservation.time == '12:30' ? 'selected' : ''}>12:30 PM</option>
-          <option value="13:00 PM" ${reservation.time == '13:00' ? 'selected' : ''}>1:00 PM</option>
-          <option value="13:30 PM" ${reservation.time == '13:30' ? 'selected' : ''}>1:30 PM</option>
-          <option value="14:00 PM" ${reservation.time == '14:00' ? 'selected' : ''}>2:00 PM</option>
-          <option value="14:30 PM" ${reservation.time == '14:30' ? 'selected' : ''}>2:30 PM</option>
-          <option value="15:00 PM" ${reservation.time == '15:00' ? 'selected' : ''}>3:00 PM</option>
-          <option value="15:30 PM" ${reservation.time == '15:30' ? 'selected' : ''}>3:30 PM</option>
-          <option value="16:00 PM" ${reservation.time == '16:00' ? 'selected' : ''}>4:00 PM</option>
-          <option value="16:30 PM" ${reservation.time == '16:30' ? 'selected' : ''}>4:30 PM</option>
-          <option value="17:00 PM" ${reservation.time == '17:00' ? 'selected' : ''}>5:00 PM</option>
-          <option value="17:30 PM" ${reservation.time == '17:30' ? 'selected' : ''}>5:30 PM</option>
-          <option value="18:00 PM" ${reservation.time == '18:00' ? 'selected' : ''}>6:00 PM</option>
-          <option value="18:30 PM" ${reservation.time == '18:30' ? 'selected' : ''}>6:30 PM</option>
-          <option value="19:00 PM" ${reservation.time == '19:00' ? 'selected' : ''}>7:00 PM</option>
-          <option value="19:30 PM" ${reservation.time == '19:30' ? 'selected' : ''}>7:30 PM</option>
-          <option value="20:00 PM" ${reservation.time == '20:00' ? 'selected' : ''}>8:00 PM</option>
-          <option value="20:30 PM" ${reservation.time == '20:30' ? 'selected' : ''}>8:30 PM</option>
-          <option value="21:00 PM" ${reservation.time == '21:00' ? 'selected' : ''}>9:00 PM</option>
-          <option value="21:30 PM" ${reservation.time == '21:30' ? 'selected' : ''}>9:30 PM</option>
+          <option value="01:00 PM" ${reservation.time == '13:00' ? 'selected' : ''}>1:00 PM</option>
+          <option value="01:30 PM" ${reservation.time == '13:30' ? 'selected' : ''}>1:30 PM</option>
+          <option value="02:00 PM" ${reservation.time == '14:00' ? 'selected' : ''}>2:00 PM</option>
+          <option value="02:30 PM" ${reservation.time == '14:30' ? 'selected' : ''}>2:30 PM</option>
+          <option value="03:00 PM" ${reservation.time == '15:00' ? 'selected' : ''}>3:00 PM</option>
+          <option value="03:30 PM" ${reservation.time == '15:30' ? 'selected' : ''}>3:30 PM</option>
+          <option value="04:00 PM" ${reservation.time == '16:00' ? 'selected' : ''}>4:00 PM</option>
+          <option value="04:30 PM" ${reservation.time == '16:30' ? 'selected' : ''}>4:30 PM</option>
+          <option value="05:00 PM" ${reservation.time == '17:00' ? 'selected' : ''}>5:00 PM</option>
+          <option value="05:30 PM" ${reservation.time == '17:30' ? 'selected' : ''}>5:30 PM</option>
+          <option value="06:00 PM" ${reservation.time == '18:00' ? 'selected' : ''}>6:00 PM</option>
+          <option value="06:30 PM" ${reservation.time == '18:30' ? 'selected' : ''}>6:30 PM</option>
+          <option value="07:00 PM" ${reservation.time == '19:00' ? 'selected' : ''}>7:00 PM</option>
+          <option value="07:30 PM" ${reservation.time == '19:30' ? 'selected' : ''}>7:30 PM</option>
+          <option value="08:00 PM" ${reservation.time == '20:00' ? 'selected' : ''}>8:00 PM</option>
+          <option value="08:30 PM" ${reservation.time == '20:30' ? 'selected' : ''}>8:30 PM</option>
+          <option value="09:00 PM" ${reservation.time == '21:00' ? 'selected' : ''}>9:00 PM</option>
+          <option value="09:30 PM" ${reservation.time == '21:30' ? 'selected' : ''}>9:30 PM</option>
         </select>
         <p id="timeError" class="text-red-600 text-sm shannon-font mt-1 hidden">Please select a valid time.</p>
       </div>

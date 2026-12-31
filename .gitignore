@@ -36,3 +36,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Account data (contains passwords) ###
+data/users.txt
+data/admins.txt

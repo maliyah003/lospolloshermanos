@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class ReservationService {
-    private static final String FILE_PATH = "/Users/mac/Documents/Y1S2/OOP/RestaurantTableReservationPlatform CLONE VERSION/data/reservations.txt";
+    private static final String FILE_PATH = ProjectFiles.path("data/reservations.txt");
     private final CircularQueue reservationQueue;
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     private static ReservationService instance;
@@ -162,7 +162,7 @@ public class ReservationService {
             }
             System.out.println("Loaded reservations into queue");
 
-            //exeption handling
+            //exception handling
         } catch (IOException e) {
             System.err.println("Failed to read from file: " + e.getMessage());
             e.printStackTrace();
@@ -224,10 +224,6 @@ public class ReservationService {
             rewriteFile(); // Update file
         }
         return reservation;
-    }
-
-    public Reservation peekReservation() {
-        return reservationQueue.peekFront();
     }
 
     public boolean isEmpty() {

@@ -26,6 +26,7 @@
       <div id="nav-links" class="nav-links hidden md:flex md:space-x-6">
         <a href="${pageContext.request.contextPath}/home" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">HOME</a>
         <a href="${pageContext.request.contextPath}/reserve.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">RESERVE</a>
+        <a href="${pageContext.request.contextPath}/menu.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">MENU</a>
         <a href="${pageContext.request.contextPath}/contact.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">CONTACT</a>
         <c:choose>
           <c:when test="${sessionScope.userType == 'admin'}">
@@ -38,7 +39,6 @@
           </c:when>
           <c:otherwise>
             <a href="${pageContext.request.contextPath}/login" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">LOGIN</a>
-            <a href="${pageContext.request.contextPath}/register" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">SIGN UP</a>
           </c:otherwise>
         </c:choose>
       </div>
@@ -50,6 +50,7 @@
     <div class="flex flex-col items-center space-y-4 py-4">
       <a href="${pageContext.request.contextPath}/home" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">HOME</a>
       <a href="${pageContext.request.contextPath}/reserve" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">RESERVE</a>
+      <a href="${pageContext.request.contextPath}/menu.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">MENU</a>
       <a href="${pageContext.request.contextPath}/contact.jsp" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">CONTACT</a>
       <c:choose>
         <c:when test="${sessionScope.userType == 'admin'}">
@@ -62,7 +63,6 @@
         </c:when>
         <c:otherwise>
           <a href="${pageContext.request.contextPath}/login" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">LOGIN</a>
-          <a href="${pageContext.request.contextPath}/register" class="nav-link text-yellow hover:text-maroon transition duration-300 text-xl">SIGN UP</a>
         </c:otherwise>
       </c:choose>
     </div>

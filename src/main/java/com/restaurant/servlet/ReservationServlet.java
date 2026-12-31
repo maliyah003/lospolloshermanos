@@ -23,9 +23,25 @@ public class ReservationServlet extends HttpServlet {
 
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
+    // Admins can change any booking, customers only their own
+    private static boolean canChange(HttpSession session, Reservation reservation) {
+        if ("admin".equals(session.getAttribute("userType"))) {
+            return true;
+        }
+        User user = (User) session.getAttribute("user");
+        return user != null && user.getUsername().equals(reservation.getUsername());
+    }
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        if (session == null) {
+            response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
         String pathInfo = request.getPathInfo();
+        boolean isAdmin = "admin".equals(session.getAttribute("userType"));
+
         try {
             if (pathInfo == null || "/".equals(pathInfo)) {
                 Reservation[] reservations = reservationService.getAllReservations();
@@ -41,7 +57,11 @@ public class ReservationServlet extends HttpServlet {
                     int index = Integer.parseInt(indexStr);
                     Reservation[] reservations = reservationService.getAllReservations();
                     if (reservations == null || index < 0 || index >= reservations.length || reservations[index] == null) {
-                        response.sendRedirect(request.getContextPath() + "/reserve");
+                        response.sendRedirect(request.getContextPath() + (isAdmin ? "/admin" : "/reserve"));
+                        return;
+                    }
+                    if (!canChange(session, reservations[index])) {
+                        response.sendRedirect(request.getContextPath() + "/login");
                         return;
                     }
                     request.setAttribute("reservation", reservations[index]);
@@ -60,11 +80,16 @@ public class ReservationServlet extends HttpServlet {
                     int index = Integer.parseInt(indexStr);
                     Reservation[] reservations = reservationService.getAllReservations();
                     if (reservations == null || index < 0 || index >= reservations.length || reservations[index] == null) {
-                        response.sendRedirect(request.getContextPath() + "/profile");
+                        response.sendRedirect(request.getContextPath() + (isAdmin ? "/admin" : "/profile"));
+                        return;
+                    }
+                    if (!canChange(session, reservations[index])) {
+                        response.sendRedirect(request.getContextPath() + "/login");
                         return;
                     }
                     reservationService.deleteReservation(index);
-                    response.sendRedirect(request.getContextPath() + "/profile?success=Reservation+cancelled+successfully");
+                    tableService.cancelReservation(reservations[index]);
+                    response.sendRedirect(request.getContextPath() + (isAdmin ? "/admin?success=Reservation+cancelled+successfully" : "/profile?success=Reservation+cancelled+successfully"));
                 } catch (NumberFormatException e) {
                     response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid index format");
                 }
@@ -78,7 +103,13 @@ public class ReservationServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        HttpSession session = request.getSession(false);
+        if (session == null) {
+            response.sendRedirect(request.getContextPath() + "/login");
+            return;
+        }
         String pathInfo = request.getPathInfo();
+        boolean isAdmin = "admin".equals(session.getAttribute("userType"));
 
         if (pathInfo == null || pathInfo.equals("/")) {
             try {
@@ -100,9 +131,8 @@ public class ReservationServlet extends HttpServlet {
                 }
 
                 // Get the logged-in user's username
-                HttpSession session = request.getSession(false);
                 String username = null;
-                if (session != null && session.getAttribute("user") != null) {
+                if (session.getAttribute("user") != null) {
                     User user = (User) session.getAttribute("user");
                     username = user.getUsername();
                     // Ensure the name matches the user's fullName
@@ -120,7 +150,7 @@ public class ReservationServlet extends HttpServlet {
                 }
 
                 reservationService.addReservation(reservation);
-                response.sendRedirect(request.getContextPath() + "/profile?success=Reservation+confirmed+successfully");
+                response.sendRedirect(request.getContextPath() + (isAdmin ? "/admin?success=Reservation+confirmed+successfully" : "/profile?success=Reservation+confirmed+successfully"));
             } catch (Exception e) {
                 request.setAttribute("error", "Server error: " + e.getMessage());
                 request.getRequestDispatcher("/reserve").forward(request, response);
@@ -151,19 +181,23 @@ public class ReservationServlet extends HttpServlet {
                     return;
                 }
 
-                // Get the logged-in user's username
-                HttpSession session = request.getSession(false);
-                String username = null;
-                if (session != null && session.getAttribute("user") != null) {
+                if (!canChange(session, reservations[index])) {
+                    response.sendRedirect(request.getContextPath() + "/login");
+                    return;
+                }
+
+                // The booking stays with the customer who made it, even when an admin edits it
+                String username = reservations[index].getUsername();
+                if (session.getAttribute("user") != null) {
                     User user = (User) session.getAttribute("user");
-                    username = user.getUsername();
                     name = user.getFullName();
                 }
 
                 String normalizedTime = LocalTime.parse(time, DateTimeFormatter.ofPattern("hh:mm a")).format(DateTimeFormatter.ofPattern("HH:mm"));
                 Reservation updatedReservation = new Reservation(name, date, normalizedTime, partySize, username);
                 reservationService.updateReservation(index, updatedReservation);
-                response.sendRedirect(request.getContextPath() + "/profile?success=Reservation+updated+successfully");
+                tableService.updateReservation(reservations[index], updatedReservation);
+                response.sendRedirect(request.getContextPath() + (isAdmin ? "/admin?success=Reservation+updated+successfully" : "/profile?success=Reservation+updated+successfully"));
             } catch (Exception e) {
                 response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Server error: " + e.getMessage());
             }
